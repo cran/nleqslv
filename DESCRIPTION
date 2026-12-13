@@ -1,5 +1,5 @@
 Package: nleqslv
-Version: 3.3.7
+Version: 3.4.0
 Title: Solve Systems of Nonlinear Equations
 Authors@R: 
     c(person(given = "Berend",
@@ -24,11 +24,11 @@ URL: https://bertcarnell.github.io/nleqslv/,
 BugReports: https://github.com/bertcarnell/nleqslv/issues/
 RoxygenNote: 7.3.3
 NeedsCompilation: yes
-Packaged: 2026-04-10 01:02:32 UTC; bertc
+Packaged: 2026-12-13 13:45:39 UTC; bertc
 Author: Berend Hasselman [aut] (Original Author),
   Rob Carnell [aut, cre] (ORCID: <https://orcid.org/0009-0009-0465-7564>)
 Maintainer: Rob Carnell <bertcarnell@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-04-10 05:20:02 UTC
+Date/Publication: 2026-12-13 14:30:02 UTC
 Suggests: testthat (>= 3.0.0)
 Config/testthat/edition: 3

@@ -1,3 +1,8 @@
+3.4.0
+
+o Fixed method used to copy and store values in the function evaluation.  Corrects
+an excellent issue report from Taha Eser.
+
 3.3.7
 
 o Changed from Output-based tests to testthat-based tests

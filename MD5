@@ -1,6 +1,6 @@
-68ee744df99b72afcd0fb5d52285fa66 *DESCRIPTION
+4da83d4aa32bb029c8c149015dd0c53c *DESCRIPTION
 72c1373bc606c98aa2f2ea29093fb9ac *NAMESPACE
-dc2a0268cf9fa3cbd2a93a6abeca0349 *NEWS
+7d52d7d37c0dd84a84d3b7fdeb95d848 *NEWS
 35837d9bc38237a93a02066502d032c2 *R/nleqslv-iterationreport.R
 cef1ecc50d0d912fcb1f3b1a8e067519 *R/nleqslv-package.R
 ea9e3e711cbdd1aec29420e626e12af1 *R/nleqslv.R
@@ -20,7 +20,7 @@ adbe16b0f0703e1cca12061c7426388b *src/limhpar.f
 1093a009194af2ab7a90f3fc604ffe82 *src/liqrev.f
 8487fc1caf0589858886d6c3674bdb93 *src/liqrup.f
 d83a0b755fccf6fa9bd593fe73a24514 *src/lirslv.f
-6b1742870faca65e17b4e3f405982960 *src/nleqslv.c
+a29cc2c31e96e0b020327bda09ae366a *src/nleqslv.c
 39aa2bee1e689c9a1d9ad427a2996c9a *src/nwbjac.f
 006767c20f9b38cea482779c3b98caf5 *src/nwbrdn.f
 4356bb6143a112fbd08af084cae5249f *src/nwclsh.f
@@ -43,9 +43,10 @@ b4bafb43f133bc9567a1aed2dde06b6a *tests/testthat/helper-multiple.R
 00e5308983a653d11ac9f68590855dbb *tests/testthat/test-brdbanded.R
 250bf563b2f7847ae1ffc2f17486791a *tests/testthat/test-brdtri.R
 e67085eb872d63dc9c89a5f7ca692f4c *tests/testthat/test-brdtrijac.R
+0ac209a2620369cbe2e46376dbc899cb *tests/testthat/test-callback.R
 9c79458dbdf87bcb326af7faeb37c205 *tests/testthat/test-chquad.R
 66f6d2f6cdf8cd211d4d461d32f5c4b4 *tests/testthat/test-control-try.R
-457a1151a5a7ca2984370bfe6033a844 *tests/testthat/test-dslnex.R
+304048a31003cb9da43ee9ff218731b1 *tests/testthat/test-dslnex.R
 836d4d2348c732d02c0bc02d3d571856 *tests/testthat/test-dslnexCN.R
 f4fc4b64ede8a9b3b70ac2f9a68c9bc1 *tests/testthat/test-dslnexHook.R
 3eaa5270894d9ead6f1c30a33cfb51be *tests/testthat/test-dslnexauto.R

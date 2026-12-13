@@ -2,7 +2,7 @@
 
 test_that("Dennis–Schnabel example converges under multiple configurations", {
 
-    # Problem definition
+  # Problem definition
   dslnex <- function(x) {
     y <- numeric(2)
     y[1] <- x[1]^2 + x[2]^2 - 2

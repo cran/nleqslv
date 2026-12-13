@@ -128,6 +128,37 @@ static int  findcol(int row, int n, int k)
 }
 
 /*
+ * Build a new R vector holding the current iteration for passing to a user callback.
+ * A new vector is allocated for every call so that an R object the user function
+ * may have retained from an earlier call (e.g. by storing its argument) is never
+ * modified in place; see https://cran.r-project.org/doc/manuals/r-devel/R-exts.html#Named-objects-and-copying-1.
+ * OS->x is only used as original value here (it keeps the attributes
+ * of the starting value) and is never written to.
+ * The caller must PROTECT the result.
+ */
+
+static SEXP make_callback_x(double *x, int n)
+{
+    int i;
+    SEXP sexp_x;
+
+    PROTECT(sexp_x = duplicate(OS->x));
+    for (i = 0; i < n; i++)
+         REAL(sexp_x)[i] = x[i];
+    UNPROTECT(1);
+    return sexp_x;
+}
+
+static void check_finite(double* x, int n, const char* what)
+{
+  int i;
+
+  for (i = 0; i < n; i++)
+    if (!R_FINITE(x[i]))
+      error("non-finite value for `x[%d]` supplied to %s\n", i+1, what);
+}
+
+/*
  * interface to user supplied R function
  * (*flag) == 0 when function is called for function values only
  * (*flag) >  0 jacobian column number when function is called for numeric jacobian
@@ -137,15 +168,13 @@ static int  findcol(int row, int n, int k)
 void fcnval(double *x, double *fc, int *n, int *flag)
 {
     int i;
+    SEXP sexp_x;
     SEXP sexp_fvec;
 
-    for (i = 0; i < *n; i++) {
-         if (!R_FINITE(x[i]))
-             error("non-finite value for `x[%d]` supplied to function\n",i+1);
-         REAL(OS->x)[i] = x[i];
-    }
+    check_finite(x, *n, "function call (fcnval)");
 
-    SETCADR(OS->fcall, OS->x);
+    PROTECT(sexp_x = make_callback_x(x, *n));
+    SETCADR(OS->fcall, sexp_x);
     PROTECT(sexp_fvec = eval(OS->fcall, OS->env));
     if(!isReal(sexp_fvec)) error("function must return a numeric vector");
     if(LENGTH(sexp_fvec) != *n) error("function return should be a vector of length %d but is of length %d\n",
@@ -164,7 +193,7 @@ void fcnval(double *x, double *fc, int *n, int *flag)
         }
     }
 
-    UNPROTECT(1);
+    UNPROTECT(2);
 }
 
 void FCNJACDUM(double *rjac, int *ldr, double *x, int *n)
@@ -179,16 +208,14 @@ void FCNJACDUM(double *rjac, int *ldr, double *x, int *n)
 void fcnjac(double *rjac, int *ldr, double *x, int *n)
 {
     int i, j;
+    SEXP sexp_x;
     SEXP sexp_fjac;
     SEXP jdims;
 
-    for (i = 0; i < *n; i++) {
-         if (!R_FINITE(x[i]))
-             error("non-finite value for `x[%d]` supplied to jacobian function\n",i+1);
-         REAL(OS->x)[i] = x[i];
-    }
+    check_finite(x, *n, "jacobian function (fcnjac)");
 
-    SETCADR(OS->jcall, OS->x);
+    PROTECT(sexp_x = make_callback_x(x, *n));
+    SETCADR(OS->jcall, sexp_x);
     PROTECT(sexp_fjac = eval(OS->jcall, OS->env));
     PROTECT(jdims = getAttrib(sexp_fjac,R_DimSymbol));
 
@@ -208,7 +235,7 @@ void fcnjac(double *rjac, int *ldr, double *x, int *n)
             rjac[(*ldr)*j + i] = REAL(sexp_fjac)[(*n)*j + i];
         }
 
-    UNPROTECT(2);
+    UNPROTECT(3);
 }
 
 SEXP nleqslv(SEXP xstart, SEXP fn, SEXP jac, SEXP rmethod, SEXP rglobal, SEXP rxscalm,
